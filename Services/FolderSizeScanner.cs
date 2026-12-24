@@ -15,7 +15,11 @@ public sealed record FolderScanSnapshot(
     IReadOnlyList<ChildSizeItem> TopChildren,
     bool IsComplete,
     bool FromCache,
-    TimeSpan Elapsed);
+    TimeSpan Elapsed)
+{
+    public string? Note { get; init; }
+    public long? ChildrenTotal { get; init; }
+}
 
 public sealed class FolderSizeScanner
 {
@@ -268,6 +272,7 @@ public sealed class FolderSizeScanner
         if (bytes < 0) bytes = 0;
         string[] units = ["B", "KB", "MB", "GB", "TB", "PB"];
         double value = bytes;
+        var en = System.Globalization.CultureInfo.InvariantCulture;
         int unit = 0;
         while (value >= 1024 && unit < units.Length - 1)
         {
@@ -276,9 +281,9 @@ public sealed class FolderSizeScanner
         }
 
         return unit == 0
-            ? $"{value:0} {units[unit]}"
+            ? $"{value.ToString("0", en)} {units[unit]}"
             : value >= 100
-                ? $"{value:0.#} {units[unit]}"
-                : $"{value:0.##} {units[unit]}";
+                ? $"{value.ToString("0.#", en)} {units[unit]}"
+                : $"{value.ToString("0.##", en)} {units[unit]}";
     }
 }
