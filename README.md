@@ -1,21 +1,21 @@
 # Folder Size Popup
 
-A lightweight Windows 11 desktop utility that displays a **Frosty Glass** (native DWM Acrylic) popup right next to your open File Explorer window, showing the real-time size, file/folder counts, and top 5 largest items of the currently open folder.
+A lightweight Windows 11 utility that shows the size of whatever is under your cursor. Rest the pointer on a file or folder for about half a second and a small card appears next to it; move away and it disappears.
 
 ## Features
 
-- **Automatic Open-Folder Tracking**: Opens seamlessly alongside the active File Explorer window (including Windows 11 tabbed Explorer) and follows it as you move, resize, or switch tabs/folders.
-- **Native Frosty Glass UI**: Uses Windows 11 DWM Acrylic (`DWMWA_SYSTEMBACKDROP_TYPE`) and native rounded corners with a minimal smoky translucent aesthetic. Never steals keyboard focus (`WS_EX_NOACTIVATE`).
-- **Fast Multi-Threaded Scanning**: Parallel directory traversal with live size updates, symlink/junction loop protection, instant cancellation on navigation, and a 60-second in-memory cache.
-- **Top 5 Breakdown**: Visual proportional bars for the largest subfolders and files inside the open directory.
-- **Quick Controls**: Rescan (`↻`), Pin (`📌`), Close (`✕`), and one-click Copy size.
-- **Explorer Context Menu**: Optional right-click **"Show Folder Size"** / **"Show This Folder Size"** entries (registered per-user in `HKCU`, no admin required).
-- **System Tray Controls**: Toggle auto-popup, toggle context menu integration, clear cache, or exit from the tray icon.
+- **Works where your files are**: File Explorer (list, navigation pane, Windows 11 tabs), the desktop, and Open/Save dialogs.
+- **Folders**: total size, file and folder counts, and the five largest items shown as a single colour-coded bar.
+- **Archives**: `.zip`, `.jar` and `.nupkg` show file count, unpacked size and the largest entries without extracting anything. Other archive types show their size.
+- **Files**: size, type and last modified date.
+- **Stays out of the way**: no tray icon, no context menu entries, never takes focus, and clicks pass through the card.
+- **Fast scanning**: parallel traversal with live updates, junction loop protection, cancellation when the pointer leaves, and a 60-second in-memory cache.
+- **Local only**: network locations and drive roots are never scanned. Online-only cloud archives are not downloaded.
 
 ## Requirements
 
-- Windows 11 (works on Windows 10 as well, with Acrylic backdrop on Windows 11 22H2+)
-- [.NET 8 SDK / Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)
+- Windows 11 (Windows 10 should work without the Acrylic backdrop)
+- [.NET 10 SDK / Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
 
 ## Build & Run
 
@@ -23,14 +23,10 @@ A lightweight Windows 11 desktop utility that displays a **Frosty Glass** (nativ
 git clone https://github.com/ok4noz/folder-size-popup.git
 cd folder-size-popup
 dotnet build -c Release
-.\bin\Release\net8.0-windows\FolderSizePopup.exe
+.\bin\Release\net10.0-windows\FolderSizePopup.exe
 ```
 
-Or publish as a standalone executable:
-
-```powershell
-dotnet publish -c Release -r win-x64 --self-contained false
-```
+Start the program again while it is running to close it.
 
 ## License
 
