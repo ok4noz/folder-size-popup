@@ -9,6 +9,7 @@ A lightweight Windows 11 utility that shows the size of whatever is under your c
 - **Archives**: `.zip`, `.jar` and `.nupkg` show file count, unpacked size and the largest entries without extracting anything. Other archive types show their size.
 - **Files**: size, type and last modified date.
 - **Stays out of the way**: no tray icon, no context menu entries, never takes focus, and clicks pass through the card.
+- **No duplicate tooltips**: Explorer's own file tips are turned off while the app runs and restored when you close it.
 - **Fast scanning**: parallel traversal with live updates, junction loop protection, cancellation when the pointer leaves, and a 60-second in-memory cache.
 - **Local only**: network locations and drive roots are never scanned. Online-only cloud archives are not downloaded.
 

@@ -32,6 +32,7 @@ public partial class App : System.Windows.Application
 
         ThreadPool.RegisterWaitForSingleObject(_exitSignal, (_, _) => Dispatcher.BeginInvoke(() => Shutdown()), null, Timeout.Infinite, true);
         ContextMenuHelper.Remove();
+        ExplorerTips.Hide();
         _popup = new PopupWindow();
         _tracker = new HoverTracker();
         _tracker.Entered += folder => Dispatcher.BeginInvoke(() => ShowFolder(folder));
@@ -79,6 +80,7 @@ public partial class App : System.Windows.Application
     {
         CancelScan();
         _tracker?.Dispose();
+        if (_tracker is not null) ExplorerTips.Restore();
         _instance?.Dispose();
         base.OnExit(e);
     }
